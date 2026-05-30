@@ -1,10 +1,10 @@
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
-import { registerModules } from './modules/index.js';
+import { registerModules, type ModuleDependencies } from './modules/index.js';
 import { errorHandler } from './shared/middleware/error-handler.js';
 
-export function createServer(): Express {
+export function createServer(dependencies: ModuleDependencies = {}): Express {
   const app = express();
 
   app.use(helmet());
@@ -15,7 +15,7 @@ export function createServer(): Express {
     res.status(200).json({ status: 'ok' });
   });
 
-  registerModules(app);
+  registerModules(app, dependencies);
 
   app.use(errorHandler);
 
